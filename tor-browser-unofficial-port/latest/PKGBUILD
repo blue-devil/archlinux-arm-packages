@@ -17,7 +17,7 @@
 pkgname=tor-browser-unofficial-port-bin
 _pkgname=tor-browser-unofficial-port
 _optdir="/opt/${_pkgname}"
-pkgver=15.0.24
+pkgver=15.0.26
 pkgrel=1
 pkgdesc='Unofficial ARM64 build of Tor Browser, the anonymous browser from the Tor Project'
 arch=('aarch64')
@@ -52,7 +52,7 @@ options=('!strip' '!debug')
 source=("https://github.com/ooovlad/tor-mullvad-aarch64/releases/download/${pkgver}/tor-browser-linux-aarch64-${pkgver}.tar.xz"
         "${_pkgname}.sh"
         "${_pkgname}.desktop")
-sha256sums=('66ee4b45f3b4c591c8602b4efdc59218e429c80bc2620364643c18c55e86461e'
+sha256sums=('ecef139672de17db1d4442ec99aef67ea3220659358190db7624b3b11c13e288'
             'SKIP'
             'SKIP')
 
