@@ -1,0 +1,196 @@
+# Maintainer: Sven-Hendrik Haase <svenstaro@archlinux.org>
+# Maintainer: Felix Yan <felixonmars@archlinux.org>
+# Maintainer: George Hu <integral@archlinux.org>
+# Maintainer: DeepChirp <deepchirp@archlinux.org>
+# Contributor: hexchain <i@hexchain.org>
+# Contributor: Blue DeviL // SCT <bluedevil.SCT at proton dot me>
+
+pkgname=telegram-desktop
+pkgver=7.5.1
+_td_commit=51743dfd01dff6179e2d8f7095729caa4e2222e9
+_tlottie_commit=92df98dc209bc39b1e567ec74a8c86a0af5239de
+_wallet_engine_commit=e59e0d89d7ee90c388bf36e3334c5b276f396697
+_wallet_engine_src=wallet-engine-${_wallet_engine_commit}
+_tinyasr_commit=e034289132667fa8e87dd8d474a4dc59d447b2dc
+_tinylid_commit=dc720ee2289ff0cbf5959a888294be1b928ac072
+_tmath_commit=07d318749f99f6fb876d94191fb816595eb32eb3
+_tmarkdown_commit=dd7cf4866be733acc1e22becc257143f4720c198
+_wallet_patch_commit=8a28b8433af70771c3d101c776ad837a94bd47ec
+pkgrel=1
+pkgdesc='Official Telegram Desktop client'
+arch=('x86_64' 'aarch64')
+url="https://desktop.telegram.org/"
+license=('GPL-3.0-or-later WITH OpenSSL-exception')
+depends=(
+  'abseil-cpp'
+  'cairo'
+  'ffmpeg'
+  'fontconfig'
+  'glib2'
+  'glibc'
+  'hicolor-icon-theme'
+  'hunspell'
+  'kcoreaddons'
+  'libavif'
+  'libdispatch'
+  'libfido2'
+  'libgcc'
+  'libheif'
+  'libjpeg-turbo'
+  'libjxl'
+  'libpipewire'
+  'libsrtp'
+  'libstdc++'
+  'libvpx'
+  'libx11'
+  'libxcb'
+  'libxcomposite'
+  'libxdamage'
+  'libxext'
+  'libxfixes'
+  'libxkbcommon'
+  'libxrandr'
+  'libxtst'
+  'lz4'
+  'minizip'
+  'openal'
+  'openh264'
+  'openssl'
+  'opus'
+  'pango'
+  'pipewire'
+  'qrcodegencpp-cmake'
+  'qt6-base'
+  'qt6-declarative'
+  'qt6-imageformats'
+  'qt6-svg'
+  'qt6-wayland'
+  'rnnoise'
+  'ttf-opensans'
+  'xxhash'
+  'zlib'
+)
+makedepends=(
+  'boost'
+  'boost-libs'
+  'cargo'
+  'cmake'
+  'git'
+  'glib2-devel'
+  'gobject-introspection'
+  'qt6-shadertools'
+  'gperf'
+  'libtg_owt'
+  'microsoft-gsl'
+  'ninja'
+  'python'
+  'range-v3'
+  'tl-expected'
+  'vulkan-headers'
+)
+optdepends=(
+  'crow-translate: translation provider'
+  'enchant: system spellcheck dictionaries support'
+  'geoclue: geoinformation support'
+  'webkit2gtk-4.1: embedded browser features provided by webkit2gtk-4.1 (gtk3)'
+  'webkitgtk-6.0: embedded browser features provided by webkitgtk-6.0 (gtk4)'
+  'xdg-desktop-portal: desktop integration'
+)
+source=(
+  "https://github.com/telegramdesktop/tdesktop/releases/download/v${pkgver}/tdesktop-${pkgver}-full.tar.gz"
+  "git+https://github.com/tdlib/td.git#commit=${_td_commit}"
+  "git+https://github.com/dkaraush/tlottie.git#commit=${_tlottie_commit}"
+  "wallet-engine-${_wallet_engine_commit}.tar.gz::https://github.com/i582/wallet-engine/archive/${_wallet_engine_commit}.tar.gz"
+  "git+https://github.com/dkaraush/tinyasr.git#commit=${_tinyasr_commit}"
+  "git+https://github.com/dkaraush/tinylid.git#commit=${_tinylid_commit}"
+  "git+https://github.com/desktop-app/tmath.git#commit=${_tmath_commit}"
+  "git+https://github.com/desktop-app/tmarkdown.git#commit=${_tmarkdown_commit}"
+  "wallet-engine.patch::https://github.com/desktop-app/patches/raw/${_wallet_patch_commit}/wallet-engine.patch"
+)
+sha512sums=('81e083cda58329c30d816c110fb4ea7cd3941c2daacc28dc84e06787f61f573e8af9b758af698f4cbaa7c8094d105172ae37b68a5a83b41fde381bb982ced5ba'
+            'd622b8f3580ee49415546d025c4ba45f5b2de50b315fc379dc57c0427c5f815c7cc3820cca937c12182ee461641bb61f87ebc99b6c74a1a666cea9a08f0f41a0'
+            'a7314f2d08e5a18e83f2d152f7b16f2279e8f43e5825b70f789cd3212d9455067251503dd18c9ae95a6a5ef764467a02aa1b177d196229ed4c9122669c0f95e1'
+            '750a03d429e838b80068c8f608cf7ce3d6550a914b33fd4e1300b6d3eb1e4be7dbcc798b1a998f41930c45efbab147938eb9e257694b19e495f9642838151686'
+            '412b129e16e9c3eea91d542fc10f8b448a5a733df8fc82f17a9e502dfdd7bd95c0a12dfa6fb1447aec31ff4b440ff0757bf9f01f0351279b2aeeb5ddf9de2be7'
+            'd1470cce77a8c4d3260e0800b256b9f10a2195fe3804fcc3403e11b3abb6303c5c659104d15cbeebc1f2d91d496732af776f5374ed73b779db06110673f8648e'
+            '2517312b5a11bd147b3f17e115cbd28568aed1a1e3575f528f23077b143f94afbabd093828ef9e60c7ad0232ad5961d38eefc32ab62cb81c5980d217194e1b2c'
+            '2572fc73e83e1eabc0fa96d3784173898f93ee69fcb0c236e9d154b36b9d76c89eb56e0579e937efac3f60bb162f3ab279eae4e07833b5207b62f8a88a7a8567'
+            '02a56630652d9fbf80a78a4aba46d64a6a32cc9768dab8465a5ede75686895d10716b9ade03957eefdbec50abb4d93788352bf507f782a7e9b9f890ff2eca91d')
+
+prepare() {
+  cd "$_wallet_engine_src"
+  # Re-extraction restores the patched files but keeps the files the patch
+  # created, so patch reports those hunks as skipped. The reverse check proves
+  # the tree still holds the complete patch.
+  patch -Np1 --forward -i "$srcdir"/wallet-engine.patch || \
+    patch -Np1 --reverse --dry-run -i "$srcdir"/wallet-engine.patch
+  cd ..
+
+  # tdesktop 7.5 links every Rust dependency from one archive. Building them
+  # separately duplicates the Rust runtime and fails at link time.
+  if [[ ! -d tdesktop_rust ]]; then
+    cargo new --lib --vcs none tdesktop_rust
+  fi
+  cd tdesktop_rust
+  printf 'pub use ::tlottie;\npub use ::wallet_engine;\npub use ::tinyasr;\npub use ::tinylid;\npub use ::tmath_c;\npub use ::tmarkdown_c;\n' > src/lib.rs
+  cargo add --path ../tlottie --features c-api
+  cargo add --path "../$_wallet_engine_src"
+  cargo add --path ../tinyasr --features c-api
+  cargo add --path ../tinylid --features c-api
+  cargo add --path ../tmath/ffi
+  cargo add --path ../tmarkdown/ffi
+  cargo fetch
+  cargo fetch --locked --manifest-path "../$_wallet_engine_src/bindgen/cpp/bindgen/Cargo.toml"
+}
+
+build() {
+  # Build td
+  cmake -S td -B td/build \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX="$PWD/td/install" \
+    -Wno-dev \
+    -DTD_E2E_ONLY=ON
+  cmake --build td/build
+  cmake --install td/build
+
+  # Build the single Rust archive and its headers
+  local rust_prefix="$PWD/tdesktop_rust/install"
+  cd tdesktop_rust
+  cargo rustc --lib --release --crate-type staticlib --crate-type cdylib -- --print native-static-libs
+  install -Dm644 -t "$rust_prefix/lib" target/release/libtdesktop_rust.a
+  install -Dm644 -t "$rust_prefix/include/tlottie" ../tlottie/include/tlottie.h
+  install -Dm644 -t "$rust_prefix/include/tinyasr" ../tinyasr/include/tinyasr.h
+  install -Dm644 -t "$rust_prefix/include/tinylid" ../tinylid/include/tinylid.h
+  install -Dm644 -t "$rust_prefix/include/tmarkdown" ../tmarkdown/include/tmarkdown.h
+  install -Dm644 -t "$rust_prefix/include/tmath" ../tmath/include/tmath.h
+  cp -r ../tmath/replay/. "$rust_prefix/include/tmath/"
+  mkdir -p "$rust_prefix/include/wallet_engine"
+  cargo run --manifest-path "../$_wallet_engine_src/bindgen/cpp/bindgen/Cargo.toml" --locked -- \
+    --library --out-dir "$rust_prefix/include/wallet_engine" \
+    target/release/libtdesktop_rust.so
+  cd ..
+
+  # Build tdesktop
+
+  # Turns out we're allowed to use the official API key that telegram uses for
+  # their snap builds:
+  # https://github.com/telegramdesktop/tdesktop/blob/8fab9167beb2407c1153930ed03a4badd0c2b59f/snap/snapcraft.yaml#L87-L88
+  # Thanks @primeos!
+  cmake -B build -S tdesktop-$pkgver-full -G Ninja \
+    -DCMAKE_VERBOSE_MAKEFILE=ON \
+    -DCMAKE_INSTALL_PREFIX="/usr" \
+    -DCMAKE_INSTALL_LIBEXECDIR=lib \
+    -Dtde2e_DIR="$PWD/td/install/lib/cmake/tde2e" \
+    -DCMAKE_PREFIX_PATH="$rust_prefix" \
+    -DCMAKE_BUILD_TYPE=None \
+    -DDESKTOP_APP_USE_PACKAGED_FONTS=ON \
+    -DTDESKTOP_API_ID=611335 \
+    -DTDESKTOP_API_HASH=d524b414d21f4d37f08684c1df41ac9c
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}
+
+# vim:set ts=2 sw=2 et:
