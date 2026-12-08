@@ -1,0 +1,28 @@
+# Maintainer: Blue DeviL // SCT <bluedevil [dot] SCT [at] proton [dot] me>
+
+pkgname=olaireky
+pkgver=0.1.2
+pkgrel=1
+pkgdesc='See which app sent and received how much, and with whom (Qt 6 front end for WhiteGate)'
+arch=('x86_64' 'aarch64')
+url='https://github.com/wainohito/olaireky'
+license=('MIT')
+depends=('qt6-base')
+makedepends=('meson' 'ninja' 'pkgconf')
+optdepends=('whitegate: records the traffic that Olaireky displays (whitegated >= 0.3.0)')
+source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
+sha256sums=('d8ddc0c705288cf64b78c8b63c0d16201ad4ed9e68b460959b5770d9598bf4a6')
+
+build() {
+  cd "$pkgname-$pkgver/linux"
+  meson setup build --prefix=/usr --buildtype=release
+  meson compile -C build
+}
+
+package() {
+  cd "$pkgname-$pkgver/linux"
+  DESTDIR="$pkgdir" meson install -C build
+  install -Dm644 ../LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+
+# vim: ts=2 sw=2 et:
