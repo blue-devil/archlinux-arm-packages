@@ -2,7 +2,7 @@
 # Contributor: Blue DeviL // SCT <bluedevil.SCT at proton dot me>
 
 pkgname='opencode-bin'
-pkgver=2.4.5
+pkgver=2.5.1
 pkgrel=1
 pkgdesc='The AI coding agent built for the terminal.'
 arch=('aarch64' 'x86_64')
@@ -16,9 +16,9 @@ options=('!debug' '!strip')
 _npmver="${pkgver//_/-}"
 
 source_x86_64=("${pkgname}_${pkgver}_x86_64.tgz::https://registry.npmjs.org/@opencode/cli-linux-x64/-/cli-linux-x64-${_npmver}.tgz")
-sha256sums_x86_64=('cd01c5adb79542c9788b764da7df4f21667e3e1c4c1b1ac069be073f0714f490')
+sha256sums_x86_64=('a8899a01c7a10c1d57d03796091e43d1d72d748b6b817c9b4806e83378e0ab53')
 source_aarch64=("${pkgname}_${pkgver}_aarch64.tgz::https://registry.npmjs.org/@opencode/cli-linux-arm64/-/cli-linux-arm64-${_npmver}.tgz")
-sha256sums_aarch64=('057ac6274a93efb63f6356d4f3f32b3c76873a787abcdbd913a540c841939bfa')
+sha256sums_aarch64=('c9d41425539eb25d55270ef97ab8ea24275f533d34d2eb08ce7101fb41207b14')
 
 package() {
   install -Dm755 "$srcdir/package/bin/opencode" "$pkgdir/usr/bin/opencode"
