@@ -5,7 +5,7 @@
 # Contributor: Blue DeviL // SCT <bluedevil.SCT at proton dot me>
 
 pkgname=iaito
-pkgver=6.2.2
+pkgver=6.2.6
 pkgrel=1
 pkgdesc='Qt and C++ GUI for radare2 reverse engineering framework'
 arch=('x86_64' 'aarch64')
@@ -31,7 +31,7 @@ source=(
   "git+$url#tag=$pkgver"
   "git+$url-translations#commit=$_iaito_translations_ver"
 )
-b2sums=('5c76f76c748cd05b2517f77dfc52e7b9bc8553e8784c30ab17caa7850ad896566383160ed4c07129c1dce9fae2445008f123dd8a65b2b4f8eb56fc0be758c941'
+b2sums=('abbb153c6e3be38e3f1a9617b3af373bbfde20909e9d60be74ba9e65c27619c9feeab0baa80e22a3f2a5f77ced62cadaf6af278fdf3f33803fd1b41debe320fc'
         'dd7a92c5c5874137a270cb60286b31ff0d3202b6422d101802e95faaf7cdd8a69a4ddf959e8cfe12e7bd7f792080eaddca5c8f06eda21ff9966b6d2af6057143')
 
 prepare() {
