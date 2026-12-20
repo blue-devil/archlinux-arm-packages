@@ -1,0 +1,60 @@
+# Maintainer: Peter Jung <ptr1337@archlinux.org>
+# Contributor: Ali Molaei <ali dot molaei at protonmail dot com>
+# Contributor: Blue DeviL // SCT <bluedevil.SCT at proton dot me>
+
+pkgname=proton-vpn-gtk-app
+pkgver=4.22.0
+pkgrel=1
+pkgdesc="ProtonVPN GTK app, Maintained by Community"
+arch=('any')
+url="https://github.com/ProtonVPN/proton-vpn-gtk-app"
+license=(GPL-3.0-or-later)
+depends=(
+  glib2
+  pango
+  gtk4
+  libnotify
+  gdk-pixbuf2
+  python
+  python-cairo
+  python-dbus
+  python-distro
+  python-gobject
+  python-packaging
+  proton-vpn-daemon
+  python-proton-core
+  python-proton-keyring-linux
+  'python-proton-vpn-api-core>=7.0.0'
+  python-requests
+)
+makedepends=(
+  git
+  python-build
+  python-installer
+  python-setuptools
+  python-wheel
+)
+source=("git+https://github.com/ProtonVPN/proton-vpn-gtk-app.git#tag=v${pkgver}")
+sha256sums=('876f1262e8592f1ebdde7cd971d2b8567971c25702a5232003cb693d69229a7f')
+
+prepare() {
+  cd "$pkgname"
+}
+
+build() {
+  cd "$pkgname"
+  python -m build --wheel --no-isolation
+}
+
+package() {
+  cd "$pkgname"
+  python -m installer --destdir="$pkgdir" dist/*.whl
+  install -d -m755 "${pkgdir}/usr/share/applications"
+  install -d -m755 "${pkgdir}/usr/share/icons/hicolor/scalable/apps/"
+
+  cp ./rpmbuild/SOURCES/proton.vpn.app.gtk.desktop "${pkgdir}/usr/share/applications/proton.vpn.app.gtk.desktop"
+  cp ./rpmbuild/SOURCES/proton-vpn-logo.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/"
+  cp ./proton/vpn/app/gtk/assets/icons/proton-vpn-sign.svg "${pkgdir}/usr/share/icons/hicolor/scalable/apps/"
+}
+
+# vim:set ts=2 sw=2 et:
