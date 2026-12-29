@@ -1,0 +1,39 @@
+# Maintainer: Blue DeviL // SCT <bluedevil.SCT at proton dot me>
+
+pkgname=onionrush
+pkgver=1.2.0
+pkgrel=1
+pkgdesc='Parallel multi-circuit downloader and uploader over Tor'
+arch=('x86_64' 'aarch64')
+url='https://github.com/g0vguy/onionRush'
+license=('MIT')
+depends=('libgcc')
+makedepends=('cargo' 'git')
+optdepends=(
+  'tor: local SOCKS5 proxy with IsolateSOCKSAuth'
+  'mat2: metadata stripping before upload'
+)
+# upstream shipped 1.2.0 without a git tag, pin the commit
+_commit=5ea0b49db68e51d566cc831de9066b0c1ff4d602
+source=("git+${url}.git#commit=${_commit}")
+sha256sums=('036752b3a8cf42b84909a3c1c41afde1bc16ec29a7238efd3febd35fe913b958')
+b2sums=('9443c8ef14da9deb5a8e3f5109fbfb2e960f9af62f23f21d35b89058c6d2bd7ee6a2fcdfe2c9045d1760ecb0f34b7a8dd1e6b3a75b249ccee974923a04d48db6')
+
+prepare() {
+  cd onionRush
+  cargo fetch --locked --target "$CARCH-unknown-linux-gnu"
+}
+
+build() {
+  cd onionRush
+  cargo build --release --frozen
+}
+
+package() {
+  cd onionRush
+  install -Dm 755 target/release/onionRush -t "${pkgdir}/usr/bin"
+  install -Dm 644 README.md -t "${pkgdir}/usr/share/doc/${pkgname}"
+  install -Dm 644 LICENSE -t "${pkgdir}/usr/share/licenses/${pkgname}"
+}
+
+# vim: ts=2 sw=2 et:
