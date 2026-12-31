@@ -1,8 +1,8 @@
 # Maintainer: Blue DeviL // SCT <bluedevil.SCT at proton dot me>
 
 pkgname=ilspy
-pkgver=11.1.0.9782
-_tag=v11.1
+pkgver=11.3.0.10298
+_tag=v11.3
 pkgrel=1
 pkgdesc=".NET assembly browser and decompiler (Avalonia desktop UI, self-contained)"
 arch=('aarch64' 'x86_64')
@@ -17,10 +17,8 @@ optdepends=('libglvnd: hardware-accelerated (OpenGL) rendering'
 makedepends=('git' 'dotnet-sdk>=11.0' 'powershell')
 conflicts=('ilspy-git')
 options=('!strip' '!debug')
-source=("git+${url}.git#tag=${_tag}"
-        'linux-arm64-rid.patch')
-sha512sums=('SKIP'
-            'f3e8af75a6c4d3250f7e716520742e8c8d6b8240521242edeb9025ae7126ba8f45e0499934ff20085a05e817e914a4d94f618d2d77964d73a6201859484b0b94')
+source=("git+${url}.git#tag=${_tag}")
+sha512sums=('7af9224d82bafef775dabb070f559ef3ee47b3afb7760b2e082464a155f6ce1152002af4e3862772ea2308ade7be46cac3020eb27dcef7e61113cea2f366df0d')
 
 _rid() {
   case "$CARCH" in
@@ -28,11 +26,6 @@ _rid() {
     x86_64)  echo linux-x64 ;;
     *) error "unsupported CARCH: $CARCH"; return 1 ;;
   esac
-}
-
-prepare() {
-  cd ILSpy
-  patch -Np1 -i "$srcdir/linux-arm64-rid.patch"
 }
 
 build() {
@@ -56,7 +49,6 @@ build() {
     --self-contained
     -o "$srcdir/publish"
     -p:RestoreEnablePackagePruning=false
-    -p:RestoreLockedMode=false
     -p:DebugType=none
     -p:DebugSymbols=false
   )

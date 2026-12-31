@@ -4,12 +4,10 @@ ILSpy desktop UI (Avalonia) + ReadyToRun plugin, published self-contained
 (bundled .NET 10 runtime), laid out exactly like upstream's deb/rpm
 (BuildTools/packaging/linux): /opt/ilspy + /usr/bin/ilspy + desktop entry.
 
-Upstream only ships linux-x64; this PKGBUILD adds linux-arm64 (aarch64) via
-a two-line RuntimeIdentifiers patch. Nothing in the dependency graph is
-x64-specific (SkiaSharp/HarfBuzzSharp natives and the runtime pack all ship
-linux-arm64 builds).
+Upstream ships linux-arm64 itself since 11.3 (PR #4309), so no RID patch is
+needed anymore.
 
-Build requirements (see global.json: SDK 11.0.0, rollForward=major, so a
+Build requirements (see global.json: SDK 11.0.100, rollForward=major, so a
 10.x SDK will NOT do). On Arch / Arch Linux ARM these come from the AUR:
 
 * `dotnet-sdk-preview-bin`: (pkgbase dotnet-core-preview-bin, provides dotnet-sdk=11.0)
@@ -24,20 +22,15 @@ across rebuilds (default is an isolated cache under $srcdir).
 
 Upstream version scheme: Major.Minor.Build.Revision, where Revision is
 `git rev-list --count d779383cb85003d6dabeb976f0845631e07bf463..<tag>` + 1
-(BuildTools/update-assemblyinfo.ps1). For v11.1 that is 9782, matching the
-official ILSpy_linux-x64_11.1.0.9782.zip release asset.
+(BuildTools/update-assemblyinfo.ps1). For v11.3 that is 10298, matching the
+official ILSpy_linux-arm64_11.3.0.10298.zip release asset.
 
 ## Source
 
 Git (not a tarball) on purpose: update-assemblyinfo.ps1 derives the revision
 number and commit hash from git, so the About dialog shows the same
-`11.1.0.9782+a6909b2e` as the official release. The ILSpy-tests submodule is
+`11.3.0.10298+fd0a28d0` as the official release. The ILSpy-tests submodule is
 only used by the unit tests and is deliberately not fetched.
-
-`linux-arm64-rid.patch` adds linux-arm64 to `<RuntimeIdentifiers>` of
-ILSpy.csproj and ILSpy.ReadyToRun.csproj (the two RID-specifically published
-projects). Hunk bodies keep the upstream CRLF line endings, so regenerate it
-with `diff -u` on the raw files, not `git diff` (which normalises them away).
 
 ## Runtime dependencies
 
@@ -78,12 +71,6 @@ The two `dotnet publish` calls mirror upstream `publish.ps1 -Platform linux`,
 with the RID mapped from `$CARCH` (aarch64 -> linux-arm64, x86_64 -> linux-x64).
 
 * `-p:RestoreEnablePackagePruning=false`: upstream restore.ps1 / CI pass this too.
-* `-p:RestoreLockedMode=false`: ICSharpCode.Decompiler / ILSpyX /
-  BamlDecompiler restore in locked mode and NuGet propagates the app's RIDs
-  down the project graph, so their packages.lock.json need a new (empty)
-  linux-arm64 section. Let restore add it instead of failing with NU1004. All
-  package versions are pinned centrally in Directory.Packages.props, so
-  nothing else can float.
 * `-p:DebugType=none -p:DebugSymbols=false`: upstream's deb/rpm/zip ship
   without .pdb files. Not generating them also keeps the absolute `$srcdir`
   .pdb path out of the assemblies' debug directory (makepkg would otherwise

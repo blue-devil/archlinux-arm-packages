@@ -1,7 +1,7 @@
 # Maintainer: Blue DeviL // SCT <bluedevil [dot] SCT [at] proton [dot] me>
 
 pkgname=whitegate
-pkgver=0.3.0
+pkgver=0.4.0
 pkgrel=1
 pkgdesc='Personal firewall that allows only what you choose'
 arch=('x86_64' 'aarch64')
@@ -25,7 +25,7 @@ depends=(
 )
 makedepends=('meson' 'ninja' 'pkgconf')
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('1aeaa4e14d5dc92996e23c7e24689a7910fbb1221b22e27a56cffe1f7dbf0ac2')
+sha256sums=('d326a58371bf23548f40fd5f3a2453743fa1c4d08f8a1c539ec7602d7b69982b')
 
 build() {
   cd "$pkgname-$pkgver"

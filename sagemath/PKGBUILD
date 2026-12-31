@@ -7,8 +7,8 @@
 # Contributor: Blue DeviL // SCT <bluedevil.SCT at proton dot me>
 
 pkgname=sagemath
-pkgver=10.10
-pkgrel=4
+pkgver=11.0
+pkgrel=1
 pkgdesc='Open Source Mathematics Software, free alternative to Magma, Maple, Mathematica, and Matlab'
 arch=('x86_64' 'aarch64')
 url='http://www.sagemath.org'
@@ -21,21 +21,22 @@ depends=(brial
          fflas-ffpack
          flint
          gap
-         gcc-libs
          gd
          gfan
          givaro
          glibc
-         glpk
          gmp
          gmp-ecm
          gsl
+         highs
          iml
          ipython
          lcalc
          libbraiding
+         libgcc
          libhomfly
          libmpc
+         libstdc++
          linbox
          lrcalc
          m4ri
@@ -73,7 +74,6 @@ depends=(brial
          python-requests
          python-rpy2
          python-scipy
-         python-sphinx
          python-sympy
          python-traitlets
          rankwidth
@@ -96,6 +96,7 @@ optdepends=('benzene: for generating fusenes and benzenoids'
             'dot2tex: for displaying some diagrams'
             'ffmpeg: to export animations to video'
             'fricas: FriCAS interface'
+            'glpk: GLPK numerical backend (deprecated)'
             'imagemagick: to show animations'
             'jmol: alternative 3D plot engine'
             'jupyter-jsmol: alternative 3D plot engine in the Jupyter notebook'
@@ -115,7 +116,6 @@ optdepends=('benzene: for generating fusenes and benzenoids'
             'python-pycosat: picosat SAT solver'
             'python-pynormaliz: Normaliz backend for polyhedral computations'
             'python-pyscipopt: SCIP mixed integer linear programming backend'
-            'python-sphinx: to print documentation in HTML format'
             'regina: some methods related to low-dimensional topology'
             'rubiks: Rubiks cube algorithms'
             'sage-data-cunningham_tables: list of prime numbers in the Cunningham table'
@@ -130,6 +130,7 @@ makedepends=(bliss
              coxeter
              cython
              git
+             glpk
              mcqd
              meson-python
              python-build
@@ -143,50 +144,26 @@ makedepends=(bliss
 checkdepends=(python-pytest)
 source=(git+https://github.com/sagemath/sage#tag=$pkgver
         latte-count.patch
-        networkx-3.7.patch
-        pari-2.19.patch
-        eclib-20261021.patch
-        highs-1.16.patch
-        https://github.com/sagemath/sage/commit/d8ce99e0bb2f1c0a9cacdffd1775e6a302467613.patch
-)
+        eclib-20261021.patch)
 
-sha256sums=('a940259a5fc00e3d6aae916176f346373026f151a8c4575c5711eb9316f9b058'
+sha256sums=('04e058ecc0aeccb4b97fa87328dd730653cd4f552fa4a0ab5c59f12124820d75'
             'c3aa0243de70fe9c58772c83e748510b7af6950f98d01b3a819e6f8d1232c797'
-            '26f2918e3b775c89d235abab080012186e1d0070ae327f882cf7a95242b7ccf2'
-            'c3ae95ccade6db780b50590dd4ea507312a870bbf0f4d5ce8f415ff9af75e663'
-            '25340de59d54a93d8c2cc6f691aa65e4470dd809c30bff68c5bc94eb6a5b5dc3'
-            'f26456addbdce9ef063752a144cb477c88eed952e825444de042e1534d39ad7f'
-            '28dfe6af1db74a8bf50dcee66483a41a6feb219cea2835ee5318838d02d89ff0'
-)
+            '39ccf5ed80adcb298629f287fb742539201073676ea5fa60452ac10fc55cc2a8')
 
 prepare(){
   cd sage
 
 # use correct latte-count binary name
   patch -p1 -i ../latte-count.patch
-# Networkx 3.7 fixes
-  patch -p1 -i ../networkx-3.7.patch
-# support pari 2.19
-  patch -p1 -i ../pari-2.19.patch
 # allow eclib 20261021
   patch -p1 -i ../eclib-20261021.patch
-# support HiGHS 1.16
-  patch -p1 -i ../highs-1.16.patch
-# fix conflicts between PARI and NTL macros
-  patch -p1 -i ../d8ce99e0bb2f1c0a9cacdffd1775e6a302467613.patch
-
 }
 
 build() {
   cd sage
-# Sage pins c_std=c17, and strict ISO C hides the POSIX declarations in <setjmp.h>.
-# PARI >= 2.19 headers use sigjmp_buf, so meson's pari version probe cannot compile
-# and setup dies with "ERROR: Could not run pari version". gnu17 leaves the
-# standard at C17 while exposing POSIX again.
   python -m build --wheel --no-isolation \
     -C setup-args=-Dbuild-docs=false \
-    -C setup-args=-Ddefer_feature_checks=true \
-    -C setup-args=-Dc_std=gnu17
+    -C setup-args=-Ddefer_feature_checks=true
 }
 
 check() {

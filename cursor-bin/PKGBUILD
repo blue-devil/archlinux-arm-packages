@@ -2,7 +2,7 @@
 # Contributor: Blue DeviL // SCT <bluedevil.SCT at proton dot me>
 
 pkgname=cursor-bin
-pkgver=3.36.4
+pkgver=3.37.9
 pkgrel=1
 pkgdesc="Cursor App - AI-first coding environment"
 arch=('aarch64')
@@ -11,10 +11,10 @@ license=('LicenseRef-Cursor_EULA')
 depends=('fuse2' 'gtk3' 'libxkbfile')
 options=(!strip)
 _appimage="${pkgname}-${pkgver}.AppImage"
-_commit=5bc9968f8fd296fb222e9752a5194c9ae05aa76c
+_commit=7dd8d6c50e5b31703f6680c0f888041fe403ee92
 source_aarch64=("${_appimage}::https://downloads.cursor.com/production/${_commit}/linux/arm64/Cursor-${pkgver}-aarch64.AppImage" "cursor.svg" "${pkgname}.desktop.in" "${pkgname}.sh")
 noextract=("${_appimage}")
-sha512sums_aarch64=('866da145adef82f70c913eb7141b91fc39181a7e0b801e7d0c5e2861cd77e60b3123c96e9296fff70ca0d3e51b5c4fcb11f0821162c20be1f15eaf17dee723bb'
+sha512sums_aarch64=('746f3d85b5d62586fc261c23f94560d0599e9b11740355424fb8c58f6e3017d39b0fdc5143955659cbcae8bf5540e3bad58b11e046f398bb5a67892720209cb3'
                    'e6218ecf49af620c97e81da75f4d685248a0fa149a5202c67f269e01b641cdf9831a57bbe3160b8a61a9421940dab79542f1e6f1959f9b504c7b78e644fd7aba'
                    '813d42d46f2e6aad72a599c93aeb0b11a668ad37b3ba94ab88deec927b79c34edf8d927e7bb2140f9147b086562736c3f708242183130824dd74b7a84ece67aa'
                    'ec3fa93a7df3ac97720d57e684f8745e3e34f39d9976163ea0001147961ca4caeb369de9d1e80c877bb417a0f1afa49547d154dde153be7fe6615092894cff47')

@@ -1,6 +1,6 @@
 pkgbase = ilspy
 	pkgdesc = .NET assembly browser and decompiler (Avalonia desktop UI, self-contained)
-	pkgver = 11.1.0.9782
+	pkgver = 11.3.0.10298
 	pkgrel = 1
 	url = https://github.com/icsharpcode/ILSpy
 	arch = aarch64
@@ -31,9 +31,7 @@ pkgbase = ilspy
 	conflicts = ilspy-git
 	options = !strip
 	options = !debug
-	source = git+https://github.com/icsharpcode/ILSpy.git#tag=v11.1
-	source = linux-arm64-rid.patch
-	sha512sums = SKIP
-	sha512sums = f3e8af75a6c4d3250f7e716520742e8c8d6b8240521242edeb9025ae7126ba8f45e0499934ff20085a05e817e914a4d94f618d2d77964d73a6201859484b0b94
+	source = git+https://github.com/icsharpcode/ILSpy.git#tag=v11.3
+	sha512sums = 7af9224d82bafef775dabb070f559ef3ee47b3afb7760b2e082464a155f6ce1152002af4e3862772ea2308ade7be46cac3020eb27dcef7e61113cea2f366df0d
 
 pkgname = ilspy
